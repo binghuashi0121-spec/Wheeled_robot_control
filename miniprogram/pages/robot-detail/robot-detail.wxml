@@ -1,0 +1,41 @@
+<view class="screen robot-detail-screen">
+  <view class="detail-content">
+    <view class="detail-header">
+      <button class="back-button" bindtap="goBack">返回</button>
+      <view class="detail-title-block">
+        <text class="detail-title">实机展示</text>
+        <text class="detail-subtitle">{{deviceName}} 轮足机器人</text>
+      </view>
+    </view>
+
+    <view class="robot-stage">
+      <view class="stage-grid"></view>
+      <view class="stage-scan scan-a"></view>
+      <view class="stage-scan scan-b"></view>
+      <view class="stage-orbit orbit-a"></view>
+      <view class="stage-orbit orbit-b"></view>
+      <view class="stage-corner corner-lt"></view>
+      <view class="stage-corner corner-rb"></view>
+      <image class="detail-robot robot-image" src="/assets/robot/robot-front-cutout.png" mode="aspectFit"></image>
+      <view class="stage-caption">
+        <text>RWL-01</text>
+        <text>四轮足复合运动平台</text>
+      </view>
+    </view>
+
+    <view class="detail-metrics">
+      <view class="detail-card">
+        <text class="metric-label">运动模式</text>
+        <text class="metric-value">轮足协同</text>
+      </view>
+      <view class="detail-card">
+        <text class="metric-label">目标速度</text>
+        <text class="metric-value">{{targetSpeedText}}</text>
+      </view>
+      <view class="detail-card">
+        <text class="metric-label">电量</text>
+        <text class="metric-value">{{batteryPercentText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

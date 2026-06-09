@@ -1,0 +1,224 @@
+<view class="screen settings-screen">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="page-content settings-content">
+      <view class="settings-bg-line line-a"></view>
+      <view class="settings-bg-line line-b"></view>
+
+      <view class="settings-top">
+        <text class="settings-title">设置</text>
+      </view>
+
+      <button class="settings-device-bar" hover-class="settings-press" bindtap="openBleDialog">
+        <view class="device-id-group">
+          <text class="settings-device-pill">{{deviceName}}</text>
+        </view>
+        <view class="device-divider"></view>
+        <view class="device-connection-group">
+          <image class="device-ble-icon" src="/assets/icons/bluetooth-blue.png" mode="aspectFit"></image>
+          <text class="device-state-inline">{{connectionState}}</text>
+        </view>
+      </button>
+
+      <view class="settings-card robot-card">
+        <view class="card-title">
+          <image class="card-title-icon" src="/assets/icons/battery-gold.png" mode="aspectFit"></image>
+          <text>机器人信息</text>
+        </view>
+        <view class="robot-card-body">
+          <view class="robot-copy-box">
+            <text class="info-label">型号</text>
+            <text class="info-main">RWL-01</text>
+            <text class="info-sub">轮足机器人</text>
+            <view class="info-line"></view>
+            <text class="info-label">机器人名称</text>
+            <view class="name-field">
+              <text class="name-text">NaiLong-V1.0</text>
+            </view>
+            <button class="default-button" hover-class="settings-press" bindtap="resetConfig">
+              <image class="default-icon" src="/assets/icons/save-gold.png" mode="aspectFit"></image>
+              <text>恢复默认配置</text>
+            </button>
+          </view>
+          <view class="robot-visual">
+            <view class="robot-grid"></view>
+            <view class="robot-scan scan-a"></view>
+            <view class="robot-scan scan-b"></view>
+            <image class="settings-robot robot-image" src="/assets/robot/robot-side-cutout.png" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+
+      <view class="settings-card version-card">
+        <view class="card-title">
+          <image class="card-title-icon" src="/assets/icons/save-gold.png" mode="aspectFit"></image>
+          <text>版本信息</text>
+        </view>
+        <view class="version-grid">
+          <view class="version-item">
+            <view class="version-icon-wrap gold-icon">
+              <image class="version-icon-img" src="/assets/icons/settings-gold.png" mode="aspectFit"></image>
+            </view>
+            <view>
+              <text class="version-label">固件版本</text>
+              <text class="version-main">v1.2.3</text>
+              <text class="version-sub">最新版本</text>
+            </view>
+          </view>
+          <view class="version-item middle">
+            <view class="version-icon-wrap blue-icon">
+              <image class="version-icon-img" src="/assets/icons/save-blue.png" mode="aspectFit"></image>
+            </view>
+            <view>
+              <text class="version-label">软件版本</text>
+              <text class="version-main">v2.4.1</text>
+              <text class="version-sub">最新版本</text>
+            </view>
+          </view>
+          <button class="version-item version-ble" hover-class="settings-press" bindtap="openBleDialog">
+            <view class="version-icon-wrap blue-icon">
+              <image class="version-icon-img" src="/assets/icons/bluetooth-blue.png" mode="aspectFit"></image>
+            </view>
+            <view>
+              <text class="version-label">蓝牙状态</text>
+              <text class="version-main">{{connectionState}} <text class="settings-status-dot {{isConnected ? '' : 'offline'}}"></text></text>
+              <view class="mini-signal">
+                <text>{{isConnected ? '信号良好' : '点击连接'}}</text>
+                <view class="signal-bars">
+                  <text class="bar"></text><text class="bar"></text><text class="bar"></text><text class="bar"></text><text class="bar"></text>
+                </view>
+              </view>
+            </view>
+          </button>
+        </view>
+      </view>
+
+      <view class="settings-card params-card">
+        <view class="card-title">
+          <image class="card-title-icon" src="/assets/icons/control-gold.png" mode="aspectFit"></image>
+          <text>运动参数</text>
+        </view>
+        <view class="params-box">
+          <view class="param-block">
+            <view class="param-row">
+              <view class="param-icon-shell"><image class="param-icon-img" src="/assets/icons/speed-gold.png" mode="aspectFit"></image></view>
+              <view class="param-info">
+                <text class="param-title">速度限制</text>
+                <text class="param-desc">控制机器人的最大运动速度</text>
+              </view>
+              <text class="param-value">{{speedLimitText}} <text class="param-unit">m/s</text></text>
+            </view>
+            <view class="slider-line">
+              <text>0.1</text>
+              <slider min="10" max="100" value="{{speedLimit}}" activeColor="#f1c771" backgroundColor="rgba(160,178,202,0.22)" block-color="#f5c772" block-size="28" bindchange="changeSpeed"></slider>
+              <text>1.0</text>
+            </view>
+          </view>
+
+          <view class="param-block">
+            <view class="param-row">
+              <view class="param-icon-shell"><image class="param-icon-img" src="/assets/icons/lift-gold.png" mode="aspectFit"></image></view>
+              <view class="param-info">
+                <text class="param-title">步态高度</text>
+                <text class="param-desc">调整机器人的抬腿高度</text>
+              </view>
+              <text class="param-value white">{{gaitHeight}}</text>
+            </view>
+            <view class="segment">
+              <button class="segment-item {{gaitHeight === '低' ? 'selected' : ''}}" hover-class="settings-press" bindtap="changeGait" data-level="低">低</button>
+              <button class="segment-item {{gaitHeight === '中等' ? 'selected' : ''}}" hover-class="settings-press" bindtap="changeGait" data-level="中等">中等</button>
+              <button class="segment-item {{gaitHeight === '高' ? 'selected' : ''}}" hover-class="settings-press" bindtap="changeGait" data-level="高">高</button>
+            </view>
+          </view>
+
+          <view class="param-block last">
+            <view class="param-row">
+              <view class="param-icon-shell"><image class="param-icon-img" src="/assets/icons/control-gold.png" mode="aspectFit"></image></view>
+              <view class="param-info">
+                <text class="param-title">灵敏度</text>
+                <text class="param-desc">控制机器人响应灵敏度</text>
+              </view>
+              <text class="param-value">{{sensitivity}}%</text>
+            </view>
+            <view class="slider-line">
+              <text>10%</text>
+              <slider min="10" max="100" value="{{sensitivity}}" activeColor="#f1c771" backgroundColor="rgba(160,178,202,0.22)" block-color="#f5c772" block-size="28" bindchange="changeSensitivity"></slider>
+              <text>100%</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <button class="save-button" hover-class="settings-press" bindtap="saveConfig">
+        <image class="save-icon" src="/assets/icons/save-white.png" mode="aspectFit"></image>
+        <text>保存配置</text>
+      </button>
+    </view>
+  </scroll-view>
+</view>
+
+<view class="bottom-nav settings-bottom-nav">
+  <button class="nav-item" hover-class="settings-press" bindtap="goHome">
+    <image class="nav-icon-img" src="/assets/icons/home-inactive.png" mode="aspectFit"></image>
+    <text>首页</text>
+  </button>
+  <button class="nav-item" hover-class="settings-press" bindtap="goControl">
+    <image class="nav-icon-img" src="/assets/icons/control-inactive.png" mode="aspectFit"></image>
+    <text>控制</text>
+  </button>
+  <button class="nav-item active" hover-class="settings-press" bindtap="goSettings">
+    <image class="nav-icon-img" src="/assets/icons/settings-active.png" mode="aspectFit"></image>
+    <text>设置</text>
+  </button>
+</view>
+
+<view wx:if="{{bleModalVisible}}" class="ble-mask" catchtap="closeBleDialog">
+  <view class="ble-dialog advanced-ble-dialog {{bleModalState}}" catchtap="noop">
+    <view class="ble-panel-glow"></view>
+    <view class="ble-dialog-head">
+      <view class="ble-head-main">
+        <view class="ble-head-icon">
+          <image class="ble-head-icon-img" src="/assets/icons/bluetooth-white.png" mode="aspectFit"></image>
+        </view>
+        <view>
+          <text class="ble-kicker">RWL-01 LINK</text>
+          <text class="ble-title">{{bleModalTitle}}</text>
+        </view>
+      </view>
+      <button class="ble-close" hover-class="settings-press" bindtap="closeBleDialog">X</button>
+    </view>
+    <view class="ble-body">
+      <view class="ble-visual">
+        <view class="ble-grid"></view>
+        <view class="ble-orbit orbit-a"></view>
+        <view class="ble-orbit orbit-b"></view>
+        <view class="ble-orbit orbit-c"></view>
+        <view class="ble-core">
+          <image class="ble-core-icon" src="/assets/icons/bluetooth-white.png" mode="aspectFit"></image>
+        </view>
+        <view class="ble-wave wave-a"></view>
+        <view class="ble-wave wave-b"></view>
+      </view>
+      <view class="ble-status-row">
+        <text class="ble-state-chip">{{bleStateText}}</text>
+        <text class="ble-state-line"></text>
+      </view>
+      <text class="ble-message">{{bleMessage}}</text>
+      <scroll-view wx:if="{{bleModalState === 'devices'}}" class="device-list" scroll-y>
+        <view wx:if="{{bluetoothDevices.length === 0}}" class="empty-devices">暂无可连接设备</view>
+        <view wx:for="{{bluetoothDevices}}" wx:key="deviceId" class="device-item" bindtap="selectBleDevice" data-deviceid="{{item.deviceId}}">
+          <view>
+            <text class="device-name">{{item.name}}</text>
+            <text class="device-id">{{item.deviceId}}</text>
+          </view>
+          <text class="device-rssi">{{item.RSSI}} dBm</text>
+        </view>
+      </scroll-view>
+      <view class="ble-actions">
+        <button wx:if="{{bleModalState === 'idle' || bleModalState === 'adapterOff' || bleModalState === 'failed'}}" class="ble-action" hover-class="settings-press" bindtap="startBleScan">开始搜索</button>
+        <button wx:if="{{bleModalState === 'devices'}}" class="ble-action secondary" hover-class="settings-press" bindtap="startBleScan">重新搜索</button>
+        <button wx:if="{{isConnected && bleModalState !== 'connecting'}}" class="ble-action secondary" hover-class="settings-press" bindtap="disconnectBle">断开连接</button>
+        <button wx:if="{{bleModalState === 'success'}}" class="ble-action" hover-class="settings-press" bindtap="closeBleDialog">完成</button>
+      </view>
+    </view>
+  </view>
+</view>

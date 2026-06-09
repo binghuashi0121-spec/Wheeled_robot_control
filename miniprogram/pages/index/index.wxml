@@ -1,0 +1,183 @@
+<view class="screen home-screen {{pageLeaving ? 'is-leaving' : ''}}">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="page-content home-content">
+      <view class="home-bg-line line-a"></view>
+      <view class="home-bg-line line-b"></view>
+
+      <view class="home-header">
+        <view class="home-title-wrap">
+          <text class="home-title">首页</text>
+        </view>
+        <view class="home-status-row {{isConnected ? 'online' : 'offline'}}">
+          <text class="device-pill home-device">{{deviceName}}</text>
+          <view class="status-divider"></view>
+          <view class="ready-dot"></view>
+          <text class="ready-text">{{systemStatus}}</text>
+        </view>
+      </view>
+
+      <view class="hero-panel">
+        <view class="hero-sweep"></view>
+        <view class="hero-platform platform-back"></view>
+        <view class="hero-platform platform-front"></view>
+        <view class="hero-glow"></view>
+        <view class="hero-copy">
+          <text class="hero-model">RWL-01</text>
+          <text class="hero-subtitle">轮足机器人</text>
+          <view class="hero-status-pill {{isConnected ? 'online' : 'offline'}}">
+            <view class="hero-status-ring"><view class="hero-status-dot"></view></view>
+            <text>{{systemStatus}}</text>
+          </view>
+          <view class="hero-short-line"></view>
+          <text class="hero-desc">灵活越障 · 稳定可靠</text>
+          <text class="hero-desc">全地形适应能力</text>
+        </view>
+        <image class="hero-robot robot-image" src="/assets/robot/robot-front-cutout.png" mode="aspectFit"></image>
+        <view class="hero-dots">
+          <text class="dot active"></text>
+          <text class="dot"></text>
+          <text class="dot"></text>
+        </view>
+      </view>
+
+      <view class="connect-strip {{bleModalVisible ? 'is-open' : ''}}" bindtap="openBleDialog">
+        <view class="connect-icon-wrap">
+          <image class="connect-icon" src="/assets/icons/bluetooth-white.png" mode="aspectFit"></image>
+        </view>
+        <text class="connect-title">蓝牙连接</text>
+        <view class="connect-divider"></view>
+        <text class="connect-hint">{{connectionText}}</text>
+        <view class="connect-arrow"><text>></text></view>
+      </view>
+
+      <view class="status-grid">
+        <view class="status-card battery-card">
+          <view class="card-title">
+            <view class="title-mark battery-mark"></view>
+            <text>电量</text>
+          </view>
+          <view class="home-ring">
+            <view class="battery-circle-meter" style="--battery-angle: {{batteryAngle}}deg;">
+              <view class="battery-circle-inner"></view>
+            </view>
+            <text class="battery-value">{{batteryPercentText}}</text>
+          </view>
+          <view class="battery-meta"><text>{{voltageText}}</text><view class="small-divider"></view><text>{{capacityText}}</text></view>
+        </view>
+
+        <view class="status-card speed-card">
+          <view class="card-title">
+            <image class="title-icon" src="/assets/icons/speed-white.png" mode="aspectFit"></image>
+            <text>速度</text>
+          </view>
+          <view class="speed-arc"></view>
+          <view class="speed-value">{{speedText}}</view>
+          <view class="speed-unit">m/s</view>
+          <view class="target-pill">目标 {{targetSpeedText}} m/s</view>
+        </view>
+
+        <view class="status-card pose-card">
+          <view class="card-title">
+            <view class="title-mark pose-mark"></view>
+            <text>位姿状态</text>
+          </view>
+          <view class="pose-stage">
+            <view class="pose-horizon">
+              <view class="pose-horizon-line"></view>
+              <view class="pose-body">
+                <view class="pose-dot"></view>
+              </view>
+            </view>
+            <view class="pose-axis"></view>
+          </view>
+          <view class="pose-values">
+            <text>{{poseRollText}}</text>
+            <text>{{posePitchText}}</text>
+            <text>{{poseYawText}}</text>
+          </view>
+        </view>
+
+        <view class="status-card bluetooth-card">
+          <view class="card-title">
+            <image class="title-icon" src="/assets/icons/bluetooth-white.png" mode="aspectFit"></image>
+            <text>蓝牙连接</text>
+          </view>
+          <text class="connected-label">{{connectionState}}</text>
+          <view wx:if="{{isConnected}}" class="signal-bars home-signal">
+            <text class="bar"></text><text class="bar"></text><text class="bar"></text>
+            <text class="bar"></text><text class="bar"></text><text class="bar"></text>
+          </view>
+          <text wx:if="{{isConnected}}" class="signal-text">信号强度：强</text>
+          <text wx:else class="signal-text offline">等待蓝牙连接</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<view class="bottom-nav home-bottom-nav">
+  <button class="nav-item active" bindtap="goHome">
+    <image class="nav-icon-img" src="/assets/icons/home-active.png" mode="aspectFit"></image>
+    <text>首页</text>
+  </button>
+  <button class="nav-item" bindtap="goControl">
+    <image class="nav-icon-img" src="/assets/icons/control-inactive.png" mode="aspectFit"></image>
+    <text>控制</text>
+  </button>
+  <button class="nav-item" bindtap="goSettings">
+    <image class="nav-icon-img" src="/assets/icons/settings-inactive.png" mode="aspectFit"></image>
+    <text>设置</text>
+  </button>
+</view>
+
+<view wx:if="{{bleModalVisible}}" class="ble-mask" catchtap="closeBleDialog">
+  <view class="ble-dialog advanced-ble-dialog {{bleModalState}}" catchtap="noop">
+    <view class="ble-panel-glow"></view>
+    <view class="ble-dialog-head">
+      <view class="ble-head-main">
+        <view class="ble-head-icon">
+          <image class="ble-head-icon-img" src="/assets/icons/bluetooth-white.png" mode="aspectFit"></image>
+        </view>
+        <view>
+          <text class="ble-kicker">RWL-01 LINK</text>
+          <text class="ble-title">{{bleModalTitle}}</text>
+        </view>
+      </view>
+      <button class="ble-close" bindtap="closeBleDialog">X</button>
+    </view>
+    <view class="ble-body">
+      <view class="ble-visual">
+        <view class="ble-grid"></view>
+        <view class="ble-orbit orbit-a"></view>
+        <view class="ble-orbit orbit-b"></view>
+        <view class="ble-orbit orbit-c"></view>
+        <view class="ble-core">
+          <image class="ble-core-icon" src="/assets/icons/bluetooth-white.png" mode="aspectFit"></image>
+        </view>
+        <view class="ble-wave wave-a"></view>
+        <view class="ble-wave wave-b"></view>
+      </view>
+      <view class="ble-status-row">
+        <text class="ble-state-chip">{{bleStateText}}</text>
+        <text class="ble-state-line"></text>
+      </view>
+      <text class="ble-message">{{bleMessage}}</text>
+      <scroll-view wx:if="{{bleModalState === 'devices'}}" class="device-list" scroll-y>
+        <view wx:if="{{bluetoothDevices.length === 0}}" class="empty-devices">暂无可连接设备</view>
+        <view wx:for="{{bluetoothDevices}}" wx:key="deviceId" class="device-item" bindtap="selectBleDevice" data-deviceid="{{item.deviceId}}">
+          <view>
+            <text class="device-name">{{item.name}}</text>
+            <text class="device-id">{{item.deviceId}}</text>
+          </view>
+          <text class="device-rssi">{{item.RSSI}} dBm</text>
+        </view>
+      </scroll-view>
+      <view class="ble-actions">
+        <button wx:if="{{bleModalState === 'idle' || bleModalState === 'adapterOff' || bleModalState === 'failed'}}" class="ble-action" bindtap="startBleScan">开始搜索</button>
+        <button wx:if="{{bleModalState === 'devices'}}" class="ble-action secondary" bindtap="startBleScan">重新搜索</button>
+        <button wx:if="{{isConnected && bleModalState !== 'connecting'}}" class="ble-action secondary" bindtap="disconnectBle">断开连接</button>
+        <button wx:if="{{bleModalState === 'success'}}" class="ble-action" bindtap="closeBleDialog">完成</button>
+      </view>
+    </view>
+  </view>
+</view>

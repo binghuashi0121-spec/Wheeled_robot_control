@@ -1,0 +1,178 @@
+<view class="screen control-screen">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="page-content control-content">
+      <view class="control-bg-line line-a"></view>
+      <view class="control-bg-line line-b"></view>
+
+      <view class="control-header">
+        <view class="control-title-row">
+          <view class="control-title-wrap">
+            <view class="title-stem"></view>
+            <text class="control-title">控制</text>
+          </view>
+          <view class="control-tool-pill">
+            <button class="tool-icon-btn" bindtap="goSettings">
+              <image class="tool-icon" src="/assets/icons/settings-gold.png" mode="aspectFit"></image>
+              <text>设置</text>
+            </button>
+            <view class="tool-divider"></view>
+            <view class="tool-dots"><text></text><text></text><text></text></view>
+          </view>
+        </view>
+        <view class="control-status-row">
+          <text class="device-pill control-device">{{deviceName}}</text>
+          <view class="status-cluster">
+            <text class="control-ready-dot {{isConnected ? '' : 'offline'}}"></text>
+            <text class="control-status-text">{{systemStatus}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="live-panel">
+        <view class="panel-corner top-left"></view>
+        <view class="panel-corner top-right"></view>
+        <view class="panel-corner bottom-left"></view>
+        <view class="panel-corner bottom-right"></view>
+        <view class="live-grid"></view>
+        <view class="scan-ring ring-a"></view>
+        <view class="scan-ring ring-b"></view>
+        <view class="live-badge">
+          <image class="badge-icon" src="/assets/icons/camera-white.png" mode="aspectFit"></image>
+          <text>实机展示</text>
+          <text class="live-dot"></text>
+        </view>
+        <image class="live-robot robot-image" src="/assets/robot/robot-front-cutout.png" mode="aspectFit"></image>
+        <button class="fullscreen-icon" bindtap="goRobotDetail">
+          <image class="ui-icon" src="/assets/icons/fullscreen-white.png" mode="aspectFit"></image>
+          <text>详情</text>
+        </button>
+      </view>
+
+      <view class="quick-grid">
+        <view class="quick-card metric-speed">
+          <view class="quick-head">
+            <image class="title-icon" src="/assets/icons/speed-white.png" mode="aspectFit"></image>
+            <text>速度</text>
+          </view>
+          <text class="quick-speed">{{speedText}}</text>
+          <text class="quick-unit">m/s</text>
+          <text class="quick-pill">目标 {{targetSpeedText}} m/s</text>
+        </view>
+
+        <view class="quick-card metric-ble" bindtap="openBleDialog">
+          <view class="quick-head">
+            <image class="title-icon ble-title-icon" src="/assets/icons/bluetooth-blue.png" mode="aspectFit"></image>
+            <text>蓝牙连接</text>
+          </view>
+          <view class="signal-bars control-signal">
+            <text class="bar"></text><text class="bar"></text><text class="bar"></text>
+            <text class="bar"></text><text class="bar"></text><text class="bar"></text>
+          </view>
+          <text class="quick-connected">{{connectionState}}</text>
+        </view>
+
+        <view class="quick-card metric-battery">
+          <view class="quick-head">
+            <image class="title-icon" src="/assets/icons/battery-white.png" mode="aspectFit"></image>
+            <text>电量</text>
+          </view>
+          <view class="control-battery-ring">
+            <view class="battery-ring-fill" style="--battery-angle: {{batteryAngle}}deg;"></view>
+            <view class="battery-ring-core">
+              <text>{{batteryPercentText}}</text>
+            </view>
+          </view>
+          <view class="quick-battery-meta"><text>{{voltageText}}</text><text>{{capacityText}}</text></view>
+        </view>
+      </view>
+
+      <view class="drive-panel">
+        <view class="drive-panel-inner"></view>
+        <view class="drive-panel-head">
+          <image class="drive-title-icon" src="/assets/icons/control-gold.png" mode="aspectFit"></image>
+          <text>方向控制</text>
+        </view>
+        <view class="control-body">
+          <view class="direction-cluster">
+            <view class="direction-pad">
+              <view class="pad-orbit orbit-outer"></view>
+              <view class="pad-orbit orbit-inner"></view>
+              <view class="pad-globe">
+                <view class="globe-line v"></view>
+                <view class="globe-line h"></view>
+                <view class="globe-ring ring-tl"></view>
+                <view class="globe-ring ring-tr"></view>
+                <view class="globe-ring ring-bl"></view>
+                <view class="globe-ring ring-br"></view>
+              </view>
+              <button class="hex-btn hex-up" hover-class="btn-hover" bindtap="sendControl" data-command="forward">
+                <image class="hex-icon" src="/assets/icons/arrow-up-white.png" mode="aspectFit"></image>
+                <text>前进</text>
+              </button>
+              <button class="hex-btn hex-down" hover-class="btn-hover" bindtap="sendControl" data-command="backward">
+                <image class="hex-icon" src="/assets/icons/arrow-down-white.png" mode="aspectFit"></image>
+                <text>后退</text>
+              </button>
+              <button class="hex-btn hex-left" hover-class="btn-hover" bindtap="sendControl" data-command="left">
+                <image class="hex-icon" src="/assets/icons/arrow-left-white.png" mode="aspectFit"></image>
+                <text>左转</text>
+              </button>
+              <button class="hex-btn hex-right" hover-class="btn-hover" bindtap="sendControl" data-command="right">
+                <text>右转</text>
+                <image class="hex-icon" src="/assets/icons/arrow-right-white.png" mode="aspectFit"></image>
+              </button>
+            </view>
+          </view>
+
+          <view class="posture-cluster">
+            <button class="posture-hex lift" hover-class="btn-hover" bindtap="sendControl" data-command="lift">
+              <image class="posture-icon-img" src="/assets/icons/lift-white.png" mode="aspectFit"></image>
+              <text>抬升</text>
+            </button>
+            <button class="posture-hex crouch" hover-class="btn-hover" bindtap="sendControl" data-command="crouch">
+              <image class="posture-icon-img" src="/assets/icons/crouch-white.png" mode="aspectFit"></image>
+              <text>下降</text>
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<view class="bottom-nav control-bottom-nav">
+  <button class="nav-item" bindtap="goHome"><image class="nav-icon-img" src="/assets/icons/home-inactive.png" mode="aspectFit"></image><text>首页</text></button>
+  <button class="nav-item active" bindtap="goControl"><image class="nav-icon-img" src="/assets/icons/control-active.png" mode="aspectFit"></image><text>控制</text></button>
+  <button class="nav-item" bindtap="goSettings"><image class="nav-icon-img" src="/assets/icons/settings-inactive.png" mode="aspectFit"></image><text>设置</text></button>
+</view>
+
+<view wx:if="{{bleModalVisible}}" class="ble-mask" catchtap="closeBleDialog">
+  <view class="ble-dialog" catchtap="noop">
+    <view class="ble-dialog-head">
+      <text class="ble-title">{{bleModalTitle}}</text>
+      <button class="ble-close" bindtap="closeBleDialog">X</button>
+    </view>
+    <view class="ble-body">
+      <block wx:if="{{bleModalState === 'scanning' || bleModalState === 'connecting'}}">
+        <view class="ble-spinner"></view>
+      </block>
+      <text>{{bleMessage}}</text>
+      <scroll-view wx:if="{{bleModalState === 'devices'}}" class="device-list" scroll-y>
+        <view wx:if="{{bluetoothDevices.length === 0}}" class="empty-devices">暂无可连接设备</view>
+        <view wx:for="{{bluetoothDevices}}" wx:key="deviceId" class="device-item" bindtap="selectBleDevice" data-deviceid="{{item.deviceId}}">
+          <view>
+            <text class="device-name">{{item.name}}</text>
+            <text class="device-id">{{item.deviceId}}</text>
+          </view>
+          <text class="device-rssi">{{item.RSSI}} dBm</text>
+        </view>
+      </scroll-view>
+      <view class="ble-actions">
+        <button wx:if="{{bleModalState === 'idle' || bleModalState === 'adapterOff' || bleModalState === 'failed'}}" class="ble-action" bindtap="startBleScan">开始搜索</button>
+        <button wx:if="{{bleModalState === 'devices'}}" class="ble-action secondary" bindtap="startBleScan">重新搜索</button>
+        <button wx:if="{{isConnected && bleModalState !== 'connecting'}}" class="ble-action secondary" bindtap="disconnectBle">断开连接</button>
+        <button wx:if="{{bleModalState === 'success'}}" class="ble-action" bindtap="closeBleDialog">完成</button>
+      </view>
+    </view>
+  </view>
+</view>
