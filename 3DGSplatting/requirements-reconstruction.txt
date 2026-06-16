@@ -1,0 +1,8 @@
+fastapi
+gradio
+opencv-python<4.12
+pillow
+pydantic
+pytest
+pyyaml
+uvicorn
